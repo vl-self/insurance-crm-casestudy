@@ -1,158 +1,116 @@
 import React from "react";
+import { Outlet, Link } from "react-router";
+import { useState } from "react";
+import reactLogo from "../assets/react.svg";
+
+const navLinks = [
+  {
+    name: "Dashboard",
+    link: "/dasboard",
+    navId: 1,
+  },
+  {
+    name: "Settings",
+    link: "/settings",
+    navId: 2,
+  },
+];
 
 const MainLayout = () => {
+  const [activeTabId, setActiveTabId] = useState(1);
   return (
     <div className="flex min-h-screen">
-      <aside className="w-64 shrink-0">
-        <div class="flex h-screen flex-col justify-between border-e border-gray-100 bg-white">
-          <div class="p-4">
-            <ul class="mt-4 space-y-1">
-              <li>
-                <a
-                  href="#"
-                  class="block rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-900"
-                >
-                  General
-                </a>
-              </li>
+      <div
+        id="app-sidebar"
+        class="fixed inset-y-0 start-0 z-40 flex w-64 -translate-x-full flex-col justify-between overflow-y-auto border-e border-gray-200 bg-white transition-[transform,visibility] duration-300 group-data-[sidebar=open]:translate-x-0 max-lg:invisible max-lg:group-data-[sidebar=open]:visible lg:static lg:shrink-0 lg:translate-x-0 max-lg:rtl:translate-x-full max-lg:rtl:group-data-[sidebar=open]:translate-x-0"
+      >
+        <div class="p-4">
+          <img src={reactLogo} alt="React Logo" className="w-8 h-8 shrink-0" />
 
-              <li>
-                <details class="group [&_summary::-webkit-details-marker]:hidden">
-                  <summary class="flex items-center justify-between rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900">
-                    Teams
-                    <span class="shrink-0 transition duration-300 group-open:-rotate-180">
-                      <svg
-                        aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="size-5"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                    </span>
-                  </summary>
-
-                  <ul class="mt-2 space-y-1 px-4">
-                    <li>
-                      <a
-                        href="#"
-                        class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
-                      >
-                        Banned Users
-                      </a>
-                    </li>
-
-                    <li>
-                      <a
-                        href="#"
-                        class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
-                      >
-                        Calendar
-                      </a>
-                    </li>
-                  </ul>
-                </details>
-              </li>
-
-              <li>
-                <a
-                  href="#"
-                  class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
-                >
-                  Billing
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#"
-                  class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
-                >
-                  Invoices
-                </a>
-              </li>
-
-              <li>
-                <details class="group [&_summary::-webkit-details-marker]:hidden">
-                  <summary class="flex items-center justify-between rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900">
-                    Account
-                    <span class="shrink-0 transition duration-300 group-open:-rotate-180">
-                      <svg
-                        aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="size-5"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                    </span>
-                  </summary>
-
-                  <ul class="mt-2 space-y-1 px-4">
-                    <li>
-                      <a
-                        href="#"
-                        class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
-                      >
-                        Details
-                      </a>
-                    </li>
-
-                    <li>
-                      <a
-                        href="#"
-                        class="block rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
-                      >
-                        Security
-                      </a>
-                    </li>
-
-                    <li>
-                      <a
-                        href="#"
-                        class="w-full rounded-lg px-4 py-2 [text-align:inherit] text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-700"
-                      >
-                        Logout
-                      </a>
-                    </li>
-                  </ul>
-                </details>
-              </li>
+          <nav aria-label="Main" class="mt-4">
+            <ul class="space-y-1">
+              {navLinks.map((item) => {
+                return (
+                  <li>
+                    <Link
+                      to={item.link}
+                      className={`block rounded-lg  px-4 py-2 text-sm font-medium text-gray-900 ${activeTabId == item.navId ? "bg-gray-100" : ""}`}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
-          </div>
-
-          <div class="sticky inset-x-0 bottom-0 border-t border-gray-100">
-            <a
-              href="#"
-              class="flex items-center gap-2 bg-white p-4 hover:bg-gray-50 hover:transition-colors"
-            >
-              <img
-                alt=""
-                src="https://images.unsplash.com/photo-1600486913747-55e5470d6f40?auto=format&fit=crop&q=80&w=1160"
-                class="size-10 rounded-full object-cover"
-              />
-
-              <p class="text-xs text-gray-900">
-                <strong class="block font-medium">Eric Frusciante</strong>
-
-                <span> eric@frusciante.com </span>
-              </p>
-            </a>
-          </div>
+          </nav>
         </div>
-      </aside>
 
-      <main className="flex-1 min-w-0 p-6">Main Content</main>
+        <div class="sticky inset-x-0 bottom-0 border-t border-gray-200">
+          <a
+            href="#"
+            class="flex items-center gap-2 bg-white p-4 transition-colors hover:bg-gray-50"
+          >
+            <img
+              alt=""
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=160&h=160"
+              class="size-10 rounded-full object-cover"
+            />
+
+            <p class="text-xs text-gray-900">
+              <strong class="block font-medium">Priya Natarajan</strong>
+
+              <span class="text-gray-600">priya@orbitly.com</span>
+            </p>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-1 flex-col overflow-y-auto">
+        <header class="flex items-center justify-between gap-4 border-b border-gray-200 bg-white px-6 py-4">
+          <div class="flex items-center gap-4">
+            <button
+              type="button"
+              id="sidebar-toggle"
+              aria-expanded="false"
+              aria-controls="app-sidebar"
+              class="rounded-md p-2 text-gray-600 transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:hidden"
+            >
+              <span class="sr-only">Toggle menu</span>
+
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+
+            <h1 class="text-lg font-semibold text-gray-900">Overview</h1>
+          </div>
+
+          {/* <a
+            href="#"
+            class="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
+          >
+            New report
+          </a> */}
+        </header>
+
+        <main class="flex-1 p-6">
+          <div class="h-full min-h-48 rounded-lg border-2 border-dashed border-gray-200">
+            <Outlet />
+          </div>
+        </main>
+      </div>
     </div>
   );
 };

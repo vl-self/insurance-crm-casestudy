@@ -1,20 +1,31 @@
-import { useState } from "react";
-import heroImg from "./assets/hero.png";
-
-import viteLogo from "./assets/vite.svg";
-import { Outlet } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import "./App.css";
-import Header from "./components/Header";
 import Footer from "./components/Footer";
 import MainLayout from "./components/MainLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import Login from "./components/Login";
+import Dashboard from "./features/dashboard/Dashboard";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <div id="insurance-crm">
-      <Header />
-      <MainLayout />
+    <div id="insurance-crm" className="bg-white">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+          <Route path="/login" element={<Login />} />
+
+          {/* Group all protected routes under one ProtectedRoute wrapper */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<MainLayout />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+            </Route>
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
       <Footer />
     </div>
   );
