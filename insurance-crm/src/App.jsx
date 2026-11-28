@@ -7,6 +7,14 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./components/Login";
 import Dashboard from "./features/dashboard/Dashboard";
 import Customers from "./features/claims/pages/Customers";
+import ClaimDetails from "./features/claims/pages/ClaimDetails";
+
+import { registerLicense } from "@syncfusion/ej2-base";
+
+// Registering Syncfusion<sup style="font-size:70%">&reg;</sup> license key
+registerLicense(
+  "NRAiBisUPQgoCzI3AR1rX1RadEFDX2hLflFwWGJbYlx4ZFRBallWTnRaSV9jS3hSd0drWHhbd3dTRWNbUE91Wg==",
+);
 
 function App() {
   return (
@@ -22,6 +30,7 @@ function App() {
             <Route element={<MainLayout />}>
               {/* <Route path="/dashboard" element={<Dashboard />} /> */}
               <Route path="/customers" element={<Customers />} />
+              <Route path="/cliamDetails/:claimId" element={<ClaimDetails />} />
             </Route>
           </Route>
 

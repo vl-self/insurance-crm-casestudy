@@ -25,3 +25,15 @@ export const fetchCustomers = async ({ pagination, sorting, globalFilter }) => {
     return [];
   }
 };
+
+export const fetchUserFromClaimId = async (claimId) => {
+  const url = `https://dummyjson.com/users/${claimId}`;
+  const res = await fetch(url);
+  if (res.ok) {
+    const data = await res.json();
+    return data;
+  } else {
+    console.error("Error in fetching users");
+    return [];
+  }
+};

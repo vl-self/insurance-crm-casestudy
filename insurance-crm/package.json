@@ -11,6 +11,9 @@
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
+    "@syncfusion/ej2-react-inputs": "^35.2.14",
+    "@syncfusion/ej2-react-pdfviewer": "^35.2.14",
+    "@syncfusion/ej2-tailwind3-theme": "^35.2.14",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-devtools": "^0.10.15",
     "@tanstack/react-query-devtools": "^5.108.4",

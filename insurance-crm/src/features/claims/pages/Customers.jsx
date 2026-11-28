@@ -1,12 +1,12 @@
 import React from "react";
 import CustomersInfo from "../customers/components/CustomersInfo";
-import CustomersTable from "../customers/components/CustomersTable";
+import CustomersList from "../customers/components/CustomersList";
 
 const Customers = () => {
   return (
     <div>
       <CustomersInfo />
-      <CustomersTable />
+      <CustomersList />
     </div>
   );
 };
