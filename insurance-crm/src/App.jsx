@@ -6,6 +6,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 import Login from "./components/Login";
 import Dashboard from "./features/dashboard/Dashboard";
+import Customers from "./features/claims/pages/Customers";
 
 function App() {
   return (
@@ -19,7 +20,8 @@ function App() {
           {/* Group all protected routes under one ProtectedRoute wrapper */}
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
-              <Route path="/dashboard" element={<Dashboard />} />
+              {/* <Route path="/dashboard" element={<Dashboard />} /> */}
+              <Route path="/customers" element={<Customers />} />
             </Route>
           </Route>
 

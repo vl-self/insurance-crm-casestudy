@@ -106,9 +106,12 @@ const MainLayout = () => {
         </header>
 
         <main class="flex-1 p-6">
-          <div class="h-full min-h-48 rounded-lg border-2 border-dashed border-gray-200">
+          <div class="h-full min-h-48 rounded-lg">
             <Outlet />
           </div>
+          {/* <div class="h-full min-h-48 rounded-lg border-2 border-dashed border-gray-200">
+            <Outlet />
+          </div> */}
         </main>
       </div>
     </div>
