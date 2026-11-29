@@ -19,14 +19,7 @@ import {
 } from "@syncfusion/ej2-react-pdfviewer";
 
 const PdfViewer = () => {
-  const { user, roles, isAuthenticated } = useSelector((state) => state.auth);
-  let isAdmin = false;
-
-  if (roles?.length) {
-    isAdmin = roles.filter((item) => item.toLowerCase() === "admin")?.length
-      ? true
-      : false;
-  }
+  const { isAdmin } = useSelector((state) => state.auth);
 
   return (
     <div>

@@ -1,9 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { getUserRole, isAdmin } from "../utils/userUtility";
 
 const initialState = {
   user: null,
-  roles: [],
+  roles: "",
   isAuthenticated: false,
+  isAdmin: false,
 };
 
 const authSlice = createSlice({
@@ -11,17 +13,18 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     setAuthUser: (state, action) => {
-      const user = action.payload;
-      const namespace = "http://localhost:5173"; // Match your Auth0 Action namespace
+      const { user, isAuthenticated } = action.payload;
 
+      const role = getUserRole(user);
       state.user = user;
-      state.roles = user?.[`${namespace}/roles`] || [];
-      state.isAuthenticated = true;
+      state.role = state.isAuthenticated = isAuthenticated;
+      state.isAdmin = isAdmin(role);
     },
     clearAuthUser: (state) => {
       state.user = null;
-      state.roles = [];
+      state.role = "";
       state.isAuthenticated = false;
+      state.isAdmin = false;
     },
   },
 });

@@ -22,9 +22,10 @@ registerLicense(
 import { useAuth0 } from "@auth0/auth0-react";
 import LogoutButton from "./components/LogoutButton";
 import Settings from "./features/settings/pages/Settings";
+import Support from "./features/support/Support";
 
 function App() {
-  const { user, isAuthenticated, isLoading } = useAuth0();
+  const { user, roles, isAuthenticated, isLoading } = useAuth0();
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -32,7 +33,12 @@ function App() {
     if (isLoading) return;
 
     if (isAuthenticated && user) {
-      dispatch(setAuthUser(user));
+      const payload = {
+        user: user,
+        isAuthenticated: isAuthenticated,
+      };
+      console.log("payload", payload);
+      dispatch(setAuthUser(payload));
     } else {
       dispatch(clearAuthUser());
     }
@@ -57,6 +63,7 @@ function App() {
               <Route path="/customers" element={<Customers />} />
               <Route path="/cliamDetails/:claimId" element={<ClaimDetails />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/support" element={<Support />} />
             </Route>
           </Route>
 

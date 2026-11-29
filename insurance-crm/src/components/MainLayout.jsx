@@ -11,9 +11,14 @@ const navLinks = [
     navId: 1,
   },
   {
+    name: "Support",
+    link: "/support",
+    navId: 2,
+  },
+  {
     name: "Settings",
     link: "/settings",
-    navId: 2,
+    navId: 3,
   },
 ];
 
