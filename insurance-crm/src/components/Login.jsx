@@ -42,11 +42,12 @@ const Login = () => {
           <button
             class="px-5 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition"
             onClick={() =>
-              loginWithRedirect({
-                authorizationParams: {
-                  prompt: "login", // Forces the Auth0 login screen even if a browser session exists
-                },
-              })
+              // loginWithRedirect({
+              //   authorizationParams: {
+              //     prompt: "login", // Forces the Auth0 login screen even if a browser session exists
+              //   },
+              // })
+              loginWithRedirect()
             }
           >
             Log In

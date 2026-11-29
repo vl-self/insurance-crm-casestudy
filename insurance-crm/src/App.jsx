@@ -1,4 +1,7 @@
+import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { useDispatch } from "react-redux";
+import { setAuthUser, clearAuthUser } from "./features/auth/authSlice";
 import "./App.css";
 import Footer from "./components/Footer";
 import MainLayout from "./components/MainLayout";
@@ -18,9 +21,22 @@ registerLicense(
 
 import { useAuth0 } from "@auth0/auth0-react";
 import LogoutButton from "./components/LogoutButton";
+import Settings from "./features/settings/pages/Settings";
 
 function App() {
-  const { isAuthenticated } = useAuth0();
+  const { user, isAuthenticated, isLoading } = useAuth0();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    // Wait until Auth0 finishes checking the session
+    if (isLoading) return;
+
+    if (isAuthenticated && user) {
+      dispatch(setAuthUser(user));
+    } else {
+      dispatch(clearAuthUser());
+    }
+  }, [isAuthenticated, isLoading, user, dispatch]);
 
   return (
     <div id="insurance-crm" className="bg-white">
@@ -40,6 +56,7 @@ function App() {
             <Route element={<MainLayout />}>
               <Route path="/customers" element={<Customers />} />
               <Route path="/cliamDetails/:claimId" element={<ClaimDetails />} />
+              <Route path="/settings" element={<Settings />} />
             </Route>
           </Route>
 

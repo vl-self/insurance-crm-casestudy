@@ -6,8 +6,8 @@ import LogoutButton from "./LogoutButton";
 
 const navLinks = [
   {
-    name: "Dashboard",
-    link: "/dasboard",
+    name: "Customers",
+    link: "/customers",
     navId: 1,
   },
   {

@@ -4,7 +4,9 @@ import { useAuth0 } from "@auth0/auth0-react";
 export default function ProtectedRoute() {
   const { isAuthenticated, isLoading } = useAuth0();
 
-  // Renders whichever child route matched (/dashboard, /settings, etc.)
-  // return <Outlet />;
+  if (isLoading) {
+    return <div>Loading session...</div>;
+  }
+
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
 }
