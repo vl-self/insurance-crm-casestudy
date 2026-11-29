@@ -28,6 +28,10 @@ Notes: Used (https://dummyjson.com/) for testing table data. it has around 210 r
 
 - used auth0 for authentication and to assigned Roles to loggedin user
 
+# Redux
+
+- used for client side state management
+
 # Developer Notes
 
 - used free trial versions of syncfusion, auth0 (kept secreats in App.jsx directly as these are trail versioned)
