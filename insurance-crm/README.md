@@ -38,7 +38,7 @@ Notes: Used (https://dummyjson.com/) for testing table data. it has around 210 r
 # Project WalkThrough
 
 - clone project to local from https://github.com/vl-self/insurance-crm-casestudy
-- cd : insurance-crm
+- cd : insurance-crm-casestudy --> insurance-crm
 - npm i
 - npm run dev
 - use login as on the below:

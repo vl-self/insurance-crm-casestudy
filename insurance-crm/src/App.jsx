@@ -8,7 +8,6 @@ import MainLayout from "./components/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Login from "./components/Login";
-import Dashboard from "./features/dashboard/Dashboard";
 import Customers from "./features/claims/pages/Customers";
 import ClaimDetails from "./features/claims/pages/ClaimDetails";
 
