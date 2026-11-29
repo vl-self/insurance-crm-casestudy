@@ -16,24 +16,34 @@ registerLicense(
   "NRAiBisUPQgoCzI3AR1rX1RadEFDX2hLflFwWGJbYlx4ZFRBallWTnRaSV9jS3hSd0drWHhbd3dTRWNbUE91Wg==",
 );
 
+import { useAuth0 } from "@auth0/auth0-react";
+import LogoutButton from "./components/LogoutButton";
+
 function App() {
+  const { isAuthenticated } = useAuth0();
+
   return (
     <div id="insurance-crm" className="bg-white">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route
+            path="/"
+            element={
+              isAuthenticated ? <Navigate to="/customers" replace /> : <Login />
+            }
+          />
 
           <Route path="/login" element={<Login />} />
 
           {/* Group all protected routes under one ProtectedRoute wrapper */}
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
-              {/* <Route path="/dashboard" element={<Dashboard />} /> */}
               <Route path="/customers" element={<Customers />} />
               <Route path="/cliamDetails/:claimId" element={<ClaimDetails />} />
             </Route>
           </Route>
 
+          <Route path="/logout" element={<LogoutButton />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
@@ -41,5 +51,4 @@ function App() {
     </div>
   );
 }
-
 export default App;

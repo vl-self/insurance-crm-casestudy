@@ -2,6 +2,7 @@ import React from "react";
 import { Outlet, Link } from "react-router";
 import { useState } from "react";
 import reactLogo from "../assets/react.svg";
+import LogoutButton from "./LogoutButton";
 
 const navLinks = [
   {
@@ -67,7 +68,7 @@ const MainLayout = () => {
 
       <div class="flex flex-1 flex-col overflow-y-auto">
         <header class="flex items-center justify-between gap-4 border-b border-gray-200 bg-white px-6 py-4">
-          <div class="flex items-center gap-4">
+          <div class="flex items-center justify-between gap-4 w-full">
             <button
               type="button"
               id="sidebar-toggle"
@@ -94,7 +95,8 @@ const MainLayout = () => {
               </svg>
             </button>
 
-            <h1 class="text-lg font-semibold text-gray-900">Overview</h1>
+            <h1 class="text-lg font-semibold text-gray-900">Insurance CRM</h1>
+            <LogoutButton />
           </div>
 
           {/* <a

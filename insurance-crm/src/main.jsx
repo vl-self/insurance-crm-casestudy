@@ -15,6 +15,7 @@ import {
   tableDevtoolsPlugin,
   useTanStackTableDevtools,
 } from "@tanstack/react-table-devtools";
+import { Auth0Provider } from "@auth0/auth0-react";
 
 const queryClient = new QueryClient();
 
@@ -23,17 +24,25 @@ createRoot(document.getElementById("root")).render(
   //   <App />
   // </StrictMode>,
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <App />
-      <TanStackDevtools
-        plugins={[
-          tableDevtoolsPlugin(),
-          {
-            name: "TanStack Query",
-            render: <ReactQueryDevtoolsPanel />,
-          },
-        ]}
-      />
-    </QueryClientProvider>
+    <Auth0Provider
+      domain={import.meta.env.VITE_AUTH0_DOMAIN}
+      clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}
+      authorizationParams={{
+        redirect_uri: window.location.origin,
+      }}
+    >
+      <QueryClientProvider client={queryClient}>
+        <App />
+        <TanStackDevtools
+          plugins={[
+            tableDevtoolsPlugin(),
+            {
+              name: "TanStack Query",
+              render: <ReactQueryDevtoolsPanel />,
+            },
+          ]}
+        />
+      </QueryClientProvider>
+    </Auth0Provider>
   </StrictMode>,
 );

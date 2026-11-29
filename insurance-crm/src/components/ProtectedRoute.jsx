@@ -1,15 +1,10 @@
 import { Navigate, Outlet } from "react-router";
-// import { useSelector } from "react-redux";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function ProtectedRoute() {
-  // Read auth state directly from your Redux store
-  //   const user = useSelector((state) => state.auth.user);
-  const user = true;
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
+  const { isAuthenticated, isLoading } = useAuth0();
 
   // Renders whichever child route matched (/dashboard, /settings, etc.)
-  return <Outlet />;
+  // return <Outlet />;
+  return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
 }
